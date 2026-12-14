@@ -24,16 +24,15 @@
 | `Alt+Shift+→` | ResizePaneRight | 當前 pane 朝右擴張 |
 | `Alt+Shift+↑` | ResizePaneUp | 當前 pane 朝上擴張 |
 | `Alt+Shift+↓` | ResizePaneDown | 當前 pane 朝下擴張 |
-| `Alt+Z` | TogglePaneZoom | 當前 pane 暫時全螢幕 / 復原 |
+| `Alt+Z` / `Alt+Shift+Z` | TogglePaneZoom | 當前 pane 暫時全螢幕 / 復原 |
+| `Alt+N` | MoveFocusNextInOrder | 下一個 pane（控制台切格） |
+| `Alt+P` | MoveFocusPreviousInOrder | 上一個 pane（控制台切格） |
 
 ---
 
-## 📑 Tab 操作（自訂 2 個）
+## 📑 Tab 操作
 
-| 快捷鍵 | 動作 | 用途 |
-|---|---|---|
-| `Alt+N` | NextTab | 下一個 tab |
-| `Alt+P` | PrevTab | 上一個 tab |
+2026-12-15 起 `Alt+N` / `Alt+P` 改為切 pane（見上），切 tab 用內建 `Ctrl+Tab` / `Ctrl+Shift+Tab`。
 
 ---
 
@@ -67,8 +66,8 @@
 | `Ctrl+Shift+T` | 新 tab（用 default profile） |
 | `Ctrl+Shift+數字` | 開特定 profile 的新 tab（1=第一個 profile，2=第二個…） |
 | `Ctrl+Shift+W` | 關閉當前 pane（多 panes 時跳警告 — 已開 `confirmCloseAllTabs`） |
-| `Ctrl+Tab` | 下一個 tab（同 Alt+N） |
-| `Ctrl+Shift+Tab` | 上一個 tab（同 Alt+P） |
+| `Ctrl+Tab` | 下一個 tab |
+| `Ctrl+Shift+Tab` | 上一個 tab |
 | `Ctrl+Shift+P` | 開啟 Command Palette（找指令） |
 | `Ctrl+Shift+Space` | 開新 tab dropdown menu |
 | `Alt+F4` | 關整個視窗（多 tabs 時跳警告） |

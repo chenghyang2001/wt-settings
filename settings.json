@@ -12,14 +12,14 @@
     "copyOnSelect": false,
     "defaultProfile": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
     "disabledProfileSources": ["Windows.Terminal.Azure"],
-    "firstWindowPreference": "persistedWindowLayout",
+    "firstWindowPreference": "persistedLayoutAndContent",
     "keybindings": [
         {
             "id": "Terminal.ToggleSplitOrientation",
             "keys": "alt+r"
         },
         {
-            "id": "Terminal.PrevTab",
+            "id": "Terminal.MoveFocusPreviousInOrder",
             "keys": "alt+p"
         },
         {
@@ -39,7 +39,7 @@
             "keys": "alt+s"
         },
         {
-            "id": "Terminal.NextTab",
+            "id": "Terminal.MoveFocusNextInOrder",
             "keys": "alt+n"
         },
         {
@@ -81,6 +81,10 @@
         {
             "id": "Terminal.TogglePaneZoom",
             "keys": "alt+z"
+        },
+        {
+            "id": "Terminal.TogglePaneZoom",
+            "keys": "alt+shift+z"
         },
         {
             "id": "Terminal.ClosePane",
@@ -159,6 +163,18 @@
                 "hidden": false,
                 "name": "Ubuntu",
                 "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc"
+            },
+            {
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "guid": "{b0e851f4-3d6d-53ce-8119-c50fa2070b79}",
+                "hidden": false,
+                "name": "Ubuntu-24.04",
+                "source": "Microsoft.WSL"
             }
         ]
     },

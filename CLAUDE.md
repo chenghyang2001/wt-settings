@@ -167,7 +167,8 @@ powershell -ExecutionPolicy Bypass -File ~/workspace/wt-settings/regen-lnk.ps1
 ### Pane 操作（觀測多 agent 必備）
 - `Terminal.MoveFocus{Left,Right,Up,Down}` 綁 `alt+方向鍵` **+ `alt+hjkl`**（vim 風格，2026-04-26 加；兩組共存） — pane 焦點切換
 - `Terminal.ResizePane{Left,Right,Up,Down}` 綁 `alt+shift+方向鍵` — 動態調整 pane 大小
-- `Terminal.TogglePaneZoom` 綁 `alt+z` — 暫時放大單一 pane 全螢幕，再按一次回到 multi-pane
+- `Terminal.TogglePaneZoom` 綁 `alt+z` 與 `alt+shift+z`（2026-12-15 併入 HP1 習慣，兩個都可用） — 暫時放大單一 pane 全螢幕，再按一次回到 multi-pane
+- `Terminal.MoveFocusNextInOrder` / `MoveFocusPreviousInOrder` 綁 `alt+n` / `alt+p`（2026-12-15 從切分頁改成切窗格，控制台 Alt+N/P 切格要用；切分頁改用 `Ctrl+Tab`）
 
 ### 視覺辨識（多 windows / 多 panes 場景）
 - `profiles.defaults.unfocusedAppearance.opacity: 70` — 非焦點 pane 半透明，當前 pane 一目了然
@@ -177,7 +178,7 @@ powershell -ExecutionPolicy Bypass -File ~/workspace/wt-settings/regen-lnk.ps1
 - `profiles.defaults.bellStyle: ["taskbar", "window"]` — Claude 跑完長任務時工作列圖示閃爍 + 視窗閃爍，不在 WT 視窗也能注意到
 
 ### 視窗持久化（救命符）
-- `firstWindowPreference: "persistedWindowLayout"` — WT 當機/重開自動還原全部 windows + tabs + panes 布局
+- `firstWindowPreference: "persistedLayoutAndContent"` — WT 當機/重開自動還原全部 windows + tabs + panes 布局，連畫面內容一起還原（2026-12-15 從 persistedWindowLayout 改）
 - `warning.confirmCloseAllTabs: true` — 防止 `Ctrl+Shift+W` 誤關 12 panes
 
 ### 內容操作
@@ -195,8 +196,8 @@ powershell -ExecutionPolicy Bypass -File ~/workspace/wt-settings/regen-lnk.ps1
 | `Ctrl+C` / `Ctrl+V` | 複製 / 貼上 |
 | `Alt+Shift+D` | 自動拆分 pane |
 | `Alt+R` | 切換 pane 分割方向 |
-| `Alt+N` / `Alt+P` | 下/上一個 tab |
+| `Alt+N` / `Alt+P` | 下/上一個 pane（依順序） |
 | `Alt+方向鍵` | pane 焦點移動 |
 | `Alt+Shift+方向鍵` | pane 大小調整 |
-| `Alt+Z` | pane 暫時全螢幕 |
+| `Alt+Z` / `Alt+Shift+Z` | pane 暫時全螢幕 |
 | `Ctrl+Shift+M` | 進入 mark mode（鍵盤滾動 scrollback） |
