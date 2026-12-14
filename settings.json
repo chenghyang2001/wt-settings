@@ -136,7 +136,7 @@
                 "startingDirectory": "%USERPROFILE%\\workspace"
             },
             {
-                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "commandline": "%SystemRoot%\\System32\\cmd.exe /k powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\workspace\\wt-settings\\bin\\claude-update-check.ps1\"",
                 "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
                 "hidden": false,
                 "name": "命令提示字元",

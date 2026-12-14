@@ -17,6 +17,7 @@ argument-hint: "[--dry-run] [--force] [--regen-lnk]"
 ## 工作流程
 
 ### Step 1：檢查 repo 是否存在
+
 ```bash
 test -d ~/workspace/wt-settings && echo "EXISTS" || echo "MISSING"
 ```
@@ -28,6 +29,7 @@ test -d ~/workspace/wt-settings && echo "EXISTS" || echo "MISSING"
 - **EXISTS**：進 Step 2
 
 ### Step 2：檢查 git 工作樹
+
 ```bash
 cd ~/workspace/wt-settings && git status --porcelain
 ```
@@ -39,11 +41,13 @@ cd ~/workspace/wt-settings && git status --porcelain
   - 若 `pull --ff-only` 失敗（divergent history）：警告並要求使用者手動處理
 
 ### Step 3：跑 apply.sh
+
 ```bash
 bash ~/workspace/wt-settings/apply.sh [--dry-run]
 ```
 
 apply.sh 會自動：
+
 - 偵測 WT stable / preview 路徑
 - 備份舊 settings.json（保留最近 5 份，超過自動清理）
 - 驗證來源 JSON 合法
@@ -55,14 +59,29 @@ apply.sh 會自動：
 - 安裝 /wt-sync slash command 到 `~/.claude/commands/`（首次安裝後續本機就能直接用）
 
 ### Step 4（可選）：重建 .lnk
+
 若使用者傳了 `--regen-lnk`：
+
 ```bash
 powershell -ExecutionPolicy Bypass -File ~/workspace/wt-settings/regen-lnk.ps1
 ```
 
+### Step 4.5：驗證「開 WT 自動檢查 Claude Code 更新」
+
+repo 的 `settings.json` 讓預設 cmd profile 以 `cmd /k` 呼叫 `bin/claude-update-check.ps1`
+（`claude --version` → `claude update`，失敗或逾時 90 秒都不卡、照樣進提示字元）。套用後驗證：
+
+```bash
+powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w ~/workspace/wt-settings/bin/claude-update-check.ps1)"
+```
+
+應看到版本號與 `Claude Code is up to date`（或更新訊息），exit code 0。
+不需要另外設定登錄檔；**不要**改用 `HKCU\Software\Microsoft\Command Processor\AutoRun`（會影響所有 `cmd /c`）。
+
 ### Step 5：回報
 
 把 apply.sh 的關鍵輸出整理給使用者：
+
 - WT 版本（stable / preview）
 - 是否有變更（or「已同步無變更」）
 - 備份路徑
@@ -74,7 +93,7 @@ powershell -ExecutionPolicy Bypass -File ~/workspace/wt-settings/regen-lnk.ps1
 ## 失敗處理
 
 | 情境 | 處理 |
-|---|---|
+| --- | --- |
 | WT 未安裝 | apply.sh 自己會印 `winget install Microsoft.WindowsTerminal` 提示後 exit 1 |
 | gh CLI 未登入 | fallback 到 `git clone`（HTTPS 公開 repo 不需要憑證） |
 | `pull --ff-only` 失敗 | 不嘗試 merge，要求使用者手動 `cd ~/workspace/wt-settings && git status` |

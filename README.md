@@ -44,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File regen-lnk.ps1
 之後在該 PC 上更新 WT settings，三種方式擇一：
 
 | 觸發點 | 指令 | 適用情境 |
-|---|---|---|
+| --- | --- | --- |
 | **桌面雙擊** | `wt-sync.bat`（路徑 B 也適用） | 不開 Claude Code 也能跑；最快 |
 | **Claude Code 內** | `/wt-sync` | 已開 session、要驗收 + 通知 |
 | **cmd 手動** | `cd repo && git pull && apply.bat` | 想看每一步 |
@@ -96,12 +96,14 @@ bash ~/workspace/wt-settings/apply.sh --dry-run # 只看會發生什麼
 ### 手動同步（傳統方式）
 
 從本機推到 repo（備份）：
+
 ```bash
 cp "$LOCALAPPDATA/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" ~/workspace/wt-settings/settings.json
 cd ~/workspace/wt-settings && git add settings.json && git commit -m "更新 WT settings" && git push
 ```
 
 從 repo 拉回本機（套用）：
+
 ```bash
 cd ~/workspace/wt-settings && git pull
 cp settings.json "$LOCALAPPDATA/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
@@ -135,7 +137,7 @@ PYTHONUTF8=1 python gen_cheatsheet.py
 ### 摘要（前 6 個常用）
 
 | 快捷鍵 | 動作 |
-|--------|------|
+| -------- | ------ |
 | `Ctrl+C` / `Ctrl+V` | 複製 / 貼上 |
 | `Alt+S` / `Alt+Shift+D` | 自動拆分 pane（兩個 alias 同效） |
 | `Alt+H/J/K/L` | 焦點移到左/下/上/右 pane（vim 風） |
@@ -158,7 +160,7 @@ PYTHONUTF8=1 python gen_cheatsheet.py
 仿 S189 的 5-tab 配色系統，本專案額外提供一個 teal-cyan 🟦🟢 配色的單 tab 啟動器。
 
 | 檔案 | 用途 |
-|------|------|
+| ------ | ------ |
 | `claude-wt-1-tab-wt-settings.bat` | 開一個 WT tab，cd 到本目錄，`claude --continue -n wt-settings`（具名 session） |
 | `wt-settings.ico` | 6 解析度 multi-res icon（16/32/48/64/128/256），teal `{ }` 代表 JSON 設定 |
 | `make_icon.py` | 重新生成 ICO（改色或字樣時用） |
@@ -177,6 +179,23 @@ powershell -ExecutionPolicy Bypass -File ~/workspace/wt-settings/regen-lnk.ps1
 
 1. 右鍵 `wt-settings.lnk` → 複製 → 貼到桌面（或任意位置）
 2. 右鍵桌面捷徑 → **釘選到工作列** / **釘選到開始畫面**
+
+## 開 WT 自動檢查 Claude Code 更新
+
+`settings.json` 的「命令提示字元」profile（預設 profile）commandline 為：
+
+```text
+%SystemRoot%\System32\cmd.exe /k powershell -NoProfile -ExecutionPolicy Bypass -File "%USERPROFILE%\workspace\wt-settings\bin\claude-update-check.ps1"
+```
+
+每開一個 cmd 分頁會先跑 `claude --version` → `claude update`，再進入提示字元。
+
+- 只在 WT 的 cmd 分頁觸發，**不用** `HKCU\...\Command Processor\AutoRun`（那會讓所有 `cmd /c` 腳本都跑一次）
+- 失敗不卡：找不到 claude、沒網路、`claude update` 超過 90 秒都只印一行警告，照樣回到提示字元
+- 10 分鐘內重開分頁／分割窗格只印版本、不重複連網（戳記檔 `%LOCALAPPDATA%\claude-update-check.stamp`）
+- 停用：`setx CLAUDE_UPDATE_CHECK 0`
+- `bin/claude-update-check.ps1` 必須存成 UTF-8 with BOM（Windows PowerShell 5.1 才不會把中文讀成 cp950 亂碼）
+- 其他 PC 套用：跑 `/wt-sync`（或 `bash ~/workspace/wt-settings/apply.sh`）即可，repo 需 clone 在 `~/workspace/wt-settings`
 
 ## CLI Aliases（`bin/`）
 
