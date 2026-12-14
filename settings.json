@@ -116,6 +116,7 @@
             "historySize": 100000,
             "opacity": 75,
             "padding": "25, 25, 25, 25",
+            "scrollbarState": "always",
             "suppressApplicationTitle": false,
             "unfocusedAppearance": {
                 "opacity": 70,
@@ -169,12 +170,6 @@
                 "hidden": false,
                 "name": "PowerShell",
                 "source": "Windows.Terminal.PowershellCore"
-            },
-            {
-                "guid": "{b0e851f4-3d6d-53ce-8119-c50fa2070b79}",
-                "hidden": false,
-                "name": "Ubuntu-24.04",
-                "source": "Microsoft.WSL"
             }
         ]
     },
