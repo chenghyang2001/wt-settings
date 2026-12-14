@@ -10,7 +10,7 @@ argument-hint: "[--dry-run] [--force] [--regen-lnk]"
 
 ## 參數解析（從 $ARGUMENTS 讀）
 
-- `--dry-run`：只顯示會發生什麼，不實際 cp（傳給 apply.sh）
+- `--dry-run`：只顯示會發生什麼（含合併時會補入哪些 WSL guid），不實際寫檔（傳給 apply.sh）
 - `--force`：忽略本機 repo 工作樹的未 commit 改動，強制 git pull
 - `--regen-lnk`：apply.sh 跑完後額外執行 regen-lnk.ps1
 
@@ -51,8 +51,12 @@ apply.sh 會自動：
 - 偵測 WT stable / preview 路徑
 - 備份舊 settings.json（保留最近 5 份，超過自動清理）
 - 驗證來源 JSON 合法
-- 顯示 diff
-- cp 新 settings.json → LocalState
+- **合併本機 WSL profile**：以 repo 版 settings.json 為底，把本機有、repo 沒列出的 WSL profile 補進 `profiles.list`
+  - 本機 LocalState settings.json 中 `source` 為 `Microsoft.WSL`／`Windows.Terminal.Wsl` 的項目原樣保留
+  - `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Microsoft.WSL\*.json` 的 profile guid，本機沒有就補成 `{"guid": ..., "hidden": false, "source": "Microsoft.WSL"}`
+  - fragment 用 `updates`＋`hidden: true` 藏起來的舊 guid 不補
+- 顯示 diff（和「合併後結果」比，不是和 repo 原檔比，所以本機 WSL 項目不會每次都被當成差異）
+- 寫入 LocalState（同目錄暫存檔再 mv，避免 hot-reload 讀到寫一半的檔）
 - 驗證部署結果 JSON 合法
 - 檢查 CaskaydiaCove Nerd Font 是否已安裝
 - 列出潛在的孤兒 profile（依賴外部 source 如 WSL/Azure）
@@ -106,3 +110,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w ~/workspace/wt
   - 從 nerdfonts.com 下載 **CaskaydiaCove Nerd Font** 並「為所有使用者安裝」
   - 若要工作列釘選：`/wt-sync --regen-lnk`
 - profile GUID 跨機器可能不一致 — repo 裡的 WSL/Azure profile 在新 PC 上若 source 還沒裝，會以灰色顯示在 dropdown，apply.sh 會列出來提醒
+- **WSL profile（例如 Ubuntu-24.04）不寫死在 repo**：每台 guid 不同，由 apply.sh 套用時從本機合併。
+  WT 把 `state.json` 的 `generatedProfiles` 裡有、但 settings.json 沒列出的動態 profile 當成「使用者刪掉」而隱藏；
+  合併後 settings.json 會列出該 guid，WT 就把它當使用者 profile，不再隱藏。不需要、也不會修改 `state.json`，hot-reload 即生效
+- Python 直譯器自動挑選（依序 `py` → `python3` → `python`，以 `--version` 成功者為準）；找不到時退回直接 cp 並印警告
